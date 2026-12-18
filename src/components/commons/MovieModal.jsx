@@ -1,8 +1,9 @@
-import { Modal, Typography } from "neetoui";
+import { Modal, Tag, Typography } from "neetoui";
 
 const MovieModal = ({ movie, setShowModal }) => {
   const {
     Title,
+    Genre,
     Poster,
     Plot,
     Director,
@@ -23,6 +24,15 @@ const MovieModal = ({ movie, setShowModal }) => {
           <Typography style="h2" weight="bold">
             {Title}
           </Typography>
+          {Genre.split(", ").map(word => (
+            <Tag
+              className="mr-2 mt-2 p-1"
+              key={word}
+              label={word}
+              style="secondary"
+              type="solid"
+            />
+          ))}
           <div className="my-5 w-auto">
             <img
               alt={Title}
