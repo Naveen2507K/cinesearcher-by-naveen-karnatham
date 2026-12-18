@@ -15,11 +15,6 @@ const MovieList = ({ searchKey }) => {
 
   const debounceSearchKey = useDebounce(searchKey);
 
-  const movieParams = {
-    s: debounceSearchKey,
-    apiKey: process.env.REACT_APP_API_KEY,
-  };
-
   const fetchMovies = async movieParams => {
     setIsLoading(true);
     try {
@@ -38,8 +33,12 @@ const MovieList = ({ searchKey }) => {
   };
 
   useEffect(() => {
+    const movieParams = {
+      s: debounceSearchKey,
+      apiKey: process.env.REACT_APP_API_KEY,
+    };
     fetchMovies(movieParams);
-  }, [searchKey]);
+  }, [debounceSearchKey]);
 
   if (isLoading) return <PageLoader />;
 
