@@ -3,6 +3,7 @@ import { useState } from "react";
 import moviesApi from "apis/movies";
 import MovieModal from "components/commons/MovieModal";
 import { Typography, Button } from "neetoui";
+import useHistoryStore from "stores/useHistoryStore";
 
 const MovieListItem = ({
   Poster: poster,
@@ -13,6 +14,7 @@ const MovieListItem = ({
 }) => {
   const [showModal, setShowModal] = useState(false);
   const [movie, setMovie] = useState({});
+  const { updateHistory } = useHistoryStore();
 
   const handleClick = async () => {
     try {
@@ -21,13 +23,14 @@ const MovieListItem = ({
 
       setMovie(response);
       setShowModal(true);
+      updateHistory({ movieID, title });
     } catch (e) {
       console.log(`Error occurred when fetching the movie ${e}`);
     }
   };
 
   return (
-    <div className="neeto-ui-border-#ddd neeto-ui-shadow-lg neeto-ui-rounded-xl flex w-60 flex-col items-center justify-between border p-4">
+    <div className="neeto-ui-border-#ddd neeto-ui-shadow-lg neeto-ui-rounded-xl flex w-60 flex-col items-center justify-between border p-2">
       <img alt={title} className="h-40" src={poster} />
       <Typography className="self-start" weight="bold">
         {title}

@@ -9,7 +9,7 @@ const Home = () => {
   const [searchKey, setSearchKey] = useState("");
 
   return (
-    <div>
+    <div className="w-4/5">
       <div className="mx-10 my-5">
         <Input
           placeholder="Search products"
