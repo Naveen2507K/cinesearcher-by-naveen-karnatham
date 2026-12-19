@@ -9,8 +9,8 @@ const HistoryListItem = ({ title, movieID }) => {
 
   return (
     <div
-      className={`neeto-ui-border-black neeto-ui-rounded-lg font-inter w-full break-normal border py-2 text-center text-sm font-medium ${
-        isActive ? "bg-blue-700 text-white" : "bg-indigo-100 text-black"
+      className={`neeto-ui-rounded-lg font-inter w-full break-normal border py-2 text-center text-sm font-medium ${
+        isActive ? "bg-blue-700 text-white" : "bg-indigo-50 text-black"
       }`}
     >
       <Typography>{title}</Typography>

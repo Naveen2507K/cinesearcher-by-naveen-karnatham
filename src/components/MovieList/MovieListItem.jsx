@@ -30,16 +30,16 @@ const MovieListItem = ({
   };
 
   return (
-    <div className="neeto-ui-border-#ddd neeto-ui-shadow-lg neeto-ui-rounded-xl flex w-60 flex-col items-center justify-between border p-2">
-      <img alt={title} className="h-40" src={poster} />
-      <Typography className="self-start" weight="bold">
+    <div className="neeto-ui-border-#ddd neeto-ui-shadow-lg neeto-ui-rounded-xl flex w-60 flex-col items-start justify-between border p-2">
+      <img alt={title} className="inline-block h-40 self-center" src={poster} />
+      <Typography className="ml-2" weight="bold">
         {title}
       </Typography>
-      <Typography className="self-start" weight="light">
+      <Typography className="ml-2" weight="light">
         {type} • {year}
       </Typography>
       <Button
-        className="font-bold text-[#4a90e2]"
+        className="ml-2 bg-gray-200 font-bold text-blue-700 hover:bg-gray-300"
         label="View details"
         onClick={handleClick}
       />
