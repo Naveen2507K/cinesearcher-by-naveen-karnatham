@@ -21,6 +21,7 @@ const MovieList = ({ searchKey }) => {
       const data = await moviesApi.fetch(movieParams);
       if (data.Response === "True") {
         setMovies(data.Search);
+        setError("");
       } else {
         setError(data.Error);
         setMovies([]);
@@ -44,7 +45,7 @@ const MovieList = ({ searchKey }) => {
 
   return (
     <>
-      <div className="grid grid-cols-2 justify-items-center gap-y-8 p-4 md:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 justify-items-center gap-6 p-4 md:grid-cols-3 lg:grid-cols-4">
         {movies.map(movie => (
           <MovieListItem key={movie.imdbID} {...movie} />
         ))}
